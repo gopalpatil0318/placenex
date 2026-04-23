@@ -51,7 +51,7 @@ export default function FeatureSidebar({ items }: Readonly<FeatureSidebarProps>)
 
   return (
     <aside className="hidden lg:block">
-      <nav className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-4 table-scroll">
+      <nav className="relative sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-4 table-scroll">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
           On this page
         </p>

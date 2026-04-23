@@ -13,7 +13,7 @@ export const pillars: Pillar[] = [
   {
     title: "Automates Your Entire Placement Drive",
     description:
-      "From job posting to final joining — every step runs automatically. Set eligibility criteria once and the system filters students instantly. Run multi-round selections and process results in one click — failed students rejected, passed students advanced, final round pass becomes offer-ready. Create offers with deadlines — expired offers auto-reopen positions and the waitlist promotes the next student. When a student accepts, all their other applications withdraw automatically.",
+      "From job posting to final joining — every step runs automatically. Set eligibility criteria (CGPA, percentages, departments, backlogs, required skills with match thresholds) and the system filters students instantly. Run multi-round selections and process results in one click — failed students rejected, passed students advanced, final round pass becomes offer-ready. Create offers with deadlines — expired offers auto-reopen positions and the waitlist promotes the next student. When a student accepts, all their other applications withdraw automatically. Students can even self-report off-campus placements for your review.",
     closer: "Your TPO stops updating spreadsheets. The system does it.",
     icon: "RefreshCw",
     linkText: "See how placement automation works →",

@@ -106,7 +106,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} h-full antialiased`}>
       <head>
         <script
           type="application/ld+json"

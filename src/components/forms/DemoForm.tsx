@@ -7,6 +7,7 @@ import { z } from "zod";
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
 import FormSuccess from "./FormSuccess";
+import { submitDemoRequest } from "@/app/actions/demo";
 
 const DRAFT_KEY = "placenex:demo-draft";
 
@@ -19,6 +20,16 @@ const collegeTypes = [
   "Pharmacy",
   "Medical",
   "Degree",
+  "Other",
+] as const;
+const demoTimes = ["morning", "afternoon", "evening"] as const;
+const referralSources = [
+  "Google Search",
+  "Social Media",
+  "LinkedIn",
+  "Referral from College",
+  "College Event",
+  "Blog/Article",
   "Other",
 ] as const;
 
@@ -38,6 +49,11 @@ const demoFormSchema = z.object({
       "Must be a positive number",
     ),
   collegeType: z.enum(collegeTypes),
+  city: z.string().max(100).optional(),
+  state: z.string().max(100).optional(),
+  preferredDemoDate: z.string().optional(),
+  preferredDemoTime: z.enum(["", ...demoTimes]).optional(),
+  referralSource: z.enum(["", ...referralSources]).optional(),
   consent: z.literal(true, {
     message: "Please agree before submitting",
   }),
@@ -69,6 +85,11 @@ const emptyDefaults: DemoFormValues = {
   phone: "",
   numberOfStudents: "",
   collegeType: "Engineering",
+  city: "",
+  state: "",
+  preferredDemoDate: "",
+  preferredDemoTime: "",
+  referralSource: "",
   consent: false as unknown as true,
   website: "",
 };
@@ -104,6 +125,7 @@ function safeClearDraft(): void {
 export default function DemoForm() {
   "use no memo"; // watch() from react-hook-form is incompatible with React Compiler
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const hydratedRef = useRef(false);
 
   const {
@@ -139,6 +161,11 @@ export default function DemoForm() {
         email: values.email,
         phone: values.phone,
         numberOfStudents: values.numberOfStudents,
+        city: values.city,
+        state: values.state,
+        preferredDemoDate: values.preferredDemoDate,
+        preferredDemoTime: values.preferredDemoTime,
+        referralSource: values.referralSource,
       });
     });
     return () => subscription.unsubscribe();
@@ -146,19 +173,31 @@ export default function DemoForm() {
 
   const onSubmit = async (data: DemoFormValues) => {
     if (data.website) return;
-    const payload = {
-      collegeName: data.collegeName,
-      contactPerson: data.contactPerson,
+    setServerError(null);
+
+    const result = await submitDemoRequest({
+      college_name: data.collegeName,
+      contact_person: data.contactPerson,
       designation: data.designation,
-      collegeType: data.collegeType,
+      college_type: data.collegeType,
       email: data.email,
       phone: data.phone,
-      numberOfStudents: data.numberOfStudents
+      number_of_students: data.numberOfStudents
         ? Number.parseInt(data.numberOfStudents, 10)
-        : undefined,
-    };
-    console.info("Demo form submitted", payload);
-    await new Promise((r) => setTimeout(r, 400));
+        : null,
+      city: data.city || undefined,
+      state: data.state || undefined,
+      preferred_demo_date: data.preferredDemoDate || undefined,
+      preferred_demo_time: data.preferredDemoTime || undefined,
+      referral_source: data.referralSource || undefined,
+      website: data.website,
+    });
+
+    if (!result.success) {
+      setServerError(result.message);
+      return;
+    }
+
     safeClearDraft();
     setSubmitted(true);
   };
@@ -190,6 +229,12 @@ export default function DemoForm() {
       }`}
       noValidate
     >
+      {serverError && (
+        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          {serverError}
+        </div>
+      )}
+
       <div className="hidden" aria-hidden="true">
         <label htmlFor="demo-website">Website</label>
         <input
@@ -351,6 +396,90 @@ export default function DemoForm() {
               {errors.numberOfStudents.message}
             </p>
           )}
+        </div>
+
+        <div>
+          <label htmlFor="city" className={labelBase}>
+            City <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <input
+            id="city"
+            type="text"
+            autoComplete="address-level2"
+            disabled={isSubmitting}
+            className={fieldClass(false)}
+            placeholder="e.g. Pune"
+            {...register("city")}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="state" className={labelBase}>
+            State <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <input
+            id="state"
+            type="text"
+            autoComplete="address-level1"
+            disabled={isSubmitting}
+            className={fieldClass(false)}
+            placeholder="e.g. Maharashtra"
+            {...register("state")}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="preferredDemoDate" className={labelBase}>
+            Preferred demo date{" "}
+            <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <input
+            id="preferredDemoDate"
+            type="date"
+            disabled={isSubmitting}
+            className={fieldClass(false)}
+            {...register("preferredDemoDate")}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="preferredDemoTime" className={labelBase}>
+            Preferred time{" "}
+            <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <select
+            id="preferredDemoTime"
+            disabled={isSubmitting}
+            className={fieldClass(false)}
+            {...register("preferredDemoTime")}
+          >
+            <option value="">Select time slot</option>
+            {demoTimes.map((t) => (
+              <option key={t} value={t}>
+                {t.charAt(0).toUpperCase() + t.slice(1)}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="referralSource" className={labelBase}>
+            How did you hear about us?{" "}
+            <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <select
+            id="referralSource"
+            disabled={isSubmitting}
+            className={fieldClass(false)}
+            {...register("referralSource")}
+          >
+            <option value="">Select an option</option>
+            {referralSources.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="sm:col-span-2">

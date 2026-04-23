@@ -30,6 +30,16 @@ export const SITE_KEYWORDS = [
   "MBA placement tracking",
   "placement drive automation",
   "student placement portal",
+  "skill based job matching placement",
+  "off campus placement reporting",
+  "placement eligibility automation",
+  "role based access control college",
+  "dynamic permissions placement software",
+  "customizable roles college placement",
+  "per user permission management college",
+  "staff permission override placement software",
+  "individual staff access control college",
+  "college permission management",
 ];
 
 export const ORG_CONTACT = {

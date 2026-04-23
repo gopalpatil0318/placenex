@@ -75,4 +75,16 @@ export const comparison: ComparisonRow[] = [
     excelWhatsapp: "❌",
     otherPortals: "Limited",
   },
+  {
+    need: "Skill-based job matching with match percentages",
+    placenex: "✅",
+    excelWhatsapp: "❌",
+    otherPortals: "❌",
+  },
+  {
+    need: "Off-campus self-reporting by students",
+    placenex: "✅",
+    excelWhatsapp: "❌",
+    otherPortals: "❌",
+  },
 ];

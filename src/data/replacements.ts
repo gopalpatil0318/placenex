@@ -3,7 +3,7 @@ export interface ReplacementRow {
   placenex: string;
 }
 
-export const replacementsHeading = "Replace 8 Tools with One Platform";
+export const replacementsHeading = "Replace 9 Tools with One Platform";
 
 export const replacements: ReplacementRow[] = [
   {
@@ -40,5 +40,10 @@ export const replacements: ReplacementRow[] = [
   {
     today: "Paper attendance registers",
     placenex: "Digital session-wise attendance with bulk marking",
+  },
+  {
+    today: "Manual tracking of off-campus placements",
+    placenex:
+      "Students self-report, admin verifies — approved placements auto-added to records",
   },
 ];

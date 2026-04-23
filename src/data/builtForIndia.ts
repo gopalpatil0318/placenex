@@ -29,7 +29,7 @@ export const builtForIndia: IndiaItem[] = [
   {
     title: "Indian team structure",
     description:
-      "HOD, TPC, Teacher roles — matches your actual placement cell hierarchy",
+      "TPO, HOD, TPC, Teacher roles — HODs and Teachers see only their department, TPOs and TPCs see everything. 48 permissions, all adjustable per person.",
     icon: "Users",
   },
   {
@@ -54,5 +54,11 @@ export const builtForIndia: IndiaItem[] = [
     description:
       "Gender-wise, category-wise stats for compliance",
     icon: "PieChart",
+  },
+  {
+    title: "Skill-based eligibility",
+    description:
+      "Required skills with match percentage thresholds — goes beyond CGPA and backlogs",
+    icon: "Zap",
   },
 ];

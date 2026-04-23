@@ -86,7 +86,7 @@ export function softwareApplicationJsonLd() {
       "Real-time Analytics Dashboards",
       "NAAC & AICTE Audit Trail",
       "Automated Notifications",
-      "Role-based Access Control",
+      "Role-based & Per-user Access Control",
       "Student Self-Service Portal",
     ],
   };

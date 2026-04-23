@@ -15,7 +15,7 @@ export const securityItems: SecurityItem[] = [
     icon: "Lock",
   },
   {
-    text: "Team members see only what their role allows",
+    text: "Granular access control — 48 permissions across 7 areas, department scoping for HODs and Teachers, customizable per role and per individual user",
     icon: "Eye",
   },
   {

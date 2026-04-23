@@ -7,6 +7,9 @@ import { z } from "zod";
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
 import FormSuccess from "./FormSuccess";
+import { submitContactInquiry } from "@/app/actions/contact";
+
+const subjects = ["Pricing", "Partnership", "Technical", "General", "Other"] as const;
 
 const contactFormSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -14,6 +17,7 @@ const contactFormSchema = z.object({
   phone: z
     .string()
     .regex(/^[6-9]\d{9}$/, "Please enter a valid 10-digit Indian phone number"),
+  subject: z.enum(["", ...subjects]).optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
   consent: z.literal(true, {
     message: "Please agree before submitting",
@@ -32,6 +36,7 @@ const errorBase = "mt-1.5 text-xs font-medium text-rose-600";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -43,6 +48,7 @@ export default function ContactForm() {
       name: "",
       email: "",
       phone: "",
+      subject: "",
       message: "",
       consent: false as unknown as true,
       website: "",
@@ -51,16 +57,22 @@ export default function ContactForm() {
 
   const onSubmit = async (data: ContactFormValues) => {
     if (data.website && data.website.length > 0) return;
-    const payload = {
+    setServerError(null);
+
+    const result = await submitContactInquiry({
       name: data.name,
       email: data.email,
       phone: data.phone,
+      subject: data.subject || undefined,
       message: data.message,
-    };
-    if (typeof console !== "undefined") {
-      console.info("Contact form submitted", payload);
+      website: data.website,
+    });
+
+    if (!result.success) {
+      setServerError(result.message);
+      return;
     }
-    await new Promise((r) => setTimeout(r, 400));
+
     setSubmitted(true);
   };
 
@@ -91,6 +103,12 @@ export default function ContactForm() {
       }`}
       noValidate
     >
+      {serverError && (
+        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          {serverError}
+        </div>
+      )}
+
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -169,6 +187,26 @@ export default function ContactForm() {
               {errors.phone.message}
             </p>
           )}
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="contact-subject" className={labelBase}>
+            Subject{" "}
+            <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <select
+            id="contact-subject"
+            disabled={isSubmitting}
+            className={`mt-1.5 ${fieldBase}`}
+            {...register("subject")}
+          >
+            <option value="">Select a topic</option>
+            {subjects.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="sm:col-span-2">
